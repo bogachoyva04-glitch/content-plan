@@ -484,14 +484,14 @@ function render(){const ps=posts(),V=UI.v;for(const b of document.querySelectorA
  for(const b of $('mode').children)b.setAttribute('aria-pressed',b.dataset.m===UI.m);
  $('now').hidden=V!=='calendar';$('cb').hidden=V!=='calendar';$('tsk').hidden=V!=='tasks';$('tue').hidden=V!=='tuesday';tdSoon();badge(ps);$('fb').hidden=V==='metrics'||V==='tuesday'||V==='tasks';$('fb').className='bar'+(V==='calendar'?' c':'');$('csv').hidden=!dl||V!=='table';$('cal').hidden=V!=='calendar';$('tab').hidden=V!=='table';$('met').hidden=V!=='metrics';$('sumr').hidden=V!=='calendar'||(!ready&&!ps.length);if(V!=='calendar')$('dayl').hidden=true;
  const sel=(e,a,v)=>{setH(e,opt(a,null));e.value=v};sel($('fp'),[['','Все площадки'],...uniq(ps,'platform').map(p=>p==='Все площадки'?[p,'Подготовка']:p)],UI.fp);sel($('fr'),[['','Все рубрики'],...uniq(ps,'rubric',RU)],UI.fr);sel($('fs'),[['','Любой статус'],...ST,['late','Дата прошла']],UI.fs);
- $('fx').hidden=!(UI.q||UI.fp||UI.fr||UI.fs);
+ $('fx').hidden=!(UI.q||UI.fp||UI.fr||UI.fs);$('fx').textContent=`Показано ${ps.filter(match).length} из ${ps.length}. Показать все`;
  setH($('dl-r'),opt(uniq(ps,'rubric',RU)));setH($('dl-f'),opt(uniq(ps,'format')));setH($('dl-fd'),opt(uniq(ps,'fandom')));
  if(!ready&&!ps.length){for(const i of['now','cal','tab','met','tue','tl2','dayl'])setH($(i),i==='now'||i==='dayl'?'':`<p class="empty">${esc(failed?'План не открылся. Если нет интернета, подожди: план появится сам.':'Загружаю план…')}</p>`);return}
  const f=ps.filter(match);if(V==='calendar'){nowStrip(ps);calendar(f);summary(ps)}else if(V==='table')table(f);else if(V==='tasks')tasks(ps);else if(V==='tuesday')tuesday(ps);else metrics(ps);if(UI.open)fill()}
 const state=()=>({UI:{...UI},qt:$('qa-t').value,n:$('n-new').value,fresh:[...fresh]});
 function hot(){window.claude?.hot?.snapshot?.(state)}
-function go(v){UI.v=v;document.querySelector(`nav [data-v=${v}]`)?.scrollIntoView({block:'nearest',inline:'center'});if(location.hash!=='#'+v)location.hash=v;render()}
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['calendar','tasks','table','tuesday','metrics'].includes(h)&&h!==UI.v){UI.v=h;render()}});
+function go(v){if(UI.fs==='late'&&v!=='table')UI.fs='';UI.v=v;document.querySelector(`nav [data-v=${v}]`)?.scrollIntoView({block:'nearest',inline:'center'});if(location.hash!=='#'+v)location.hash=v;render()}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['calendar','tasks','table','tuesday','metrics'].includes(h)&&h!==UI.v)go(h)});
 
 /* события */
 document.addEventListener('click',e=>{const t=e.target.closest('button,.day');if(!t)return;const d=t.dataset;

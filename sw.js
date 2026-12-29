@@ -1,4 +1,4 @@
-const V='plan-cb0acf3f0b',F=['./','site.js','manifest.json','icons/icon-192.png','fonts/golos-text-cyrillic-wght-normal.woff2','fonts/golos-text-latin-wght-normal.woff2','fonts/unbounded-cyrillic-600-normal.woff2','fonts/unbounded-latin-600-normal.woff2'];
+const V='plan-629752e980',F=['./','site.js','manifest.json','icons/icon-192.png','fonts/golos-text-cyrillic-wght-normal.woff2','fonts/golos-text-latin-wght-normal.woff2','fonts/unbounded-cyrillic-600-normal.woff2','fonts/unbounded-latin-600-normal.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
