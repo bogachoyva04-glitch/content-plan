@@ -52,7 +52,7 @@ textarea{resize:vertical;line-height:1.45}
 .today .num{background:var(--sun);color:#1f1930;font-weight:600}
 .chip{--c:var(--ot);--s:var(--ots);display:flex;gap:5px;align-items:flex-start;width:100%;min-height:26px;padding:3px 6px;border-radius:6px;background:var(--s);font-size:13px;line-height:1.35;text-align:start}
 .chip:hover{background:color-mix(in srgb,var(--c) 28%,var(--bg))}
-.tg{--c:var(--tg)!important;--s:var(--tgs)!important}.ig{--c:var(--ig)!important;--s:var(--igs)!important}
+.tg{--c:var(--tg)!important;--s:var(--tgs)!important}.ig{--c:var(--ig)!important;--s:var(--igs)!important}.vk{--c:light-dark(#6a5fd8,#8d83ee)!important;--s:light-dark(#e6e3fc,#2f2b5c)!important}
 .chip .t{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .k{flex:none;font-size:13px;font-weight:600}
 .k::before,.dot::before{content:"";display:inline-block;width:8px;height:8px;border-radius:3px;background:var(--c,var(--ot));margin-inline-end:4px}
@@ -249,9 +249,10 @@ const MN='Январь Февраль Март Апрель Май Июнь Ию
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
 const today=()=>iso(new Date()),mon=s=>add(s,-((D(s).getDay()+6)%7)),wd=s=>DW[(D(s).getDay()+6)%7],hd=s=>D(s).getDate()+' '+MG[D(s).getMonth()];
-const okd=s=>/^\d{4}-\d\d-\d\d$/.test(s||''),cls=p=>p.platform==='Telegram'?'tg':p.platform==='Instagram'?'ig':'';
+const okd=s=>/^\d{4}-\d\d-\d\d$/.test(s||''),cls=p=>p.platform==='Telegram'?'tg':p.platform==='Instagram'?'ig':p.platform==='ВКонтакте'?'vk':'';
 const KS={Telegram:'TG',Instagram:'IG','Чаты и паблики':'Чаты','Взаимопиар':'Пиар','ВКонтакте':'ВК',Pinterest:'Pin','Все площадки':'Дело'};
 const task=p=>p.platform==='Все площадки'||p.rubric==='Подготовка',pub=p=>(p.platform==='Telegram'||p.platform==='Instagram')&&p.rubric!=='Подготовка';
+const vk=p=>p.platform==='ВКонтакте'&&!task(p);
 const done=p=>p.status==='Опубликовано'||(task(p)&&p.status==='Готово'),late=p=>okd(p.date)&&p.date<today()&&!done(p);
 const nm=p=>p.title||p.content||'Без названия',has=v=>typeof v==='number'&&isFinite(v);
 const eng=p=>['reactions','comments','reposts','saves'].reduce((a,k)=>a+(has(p[k])?p[k]:0),0),er=p=>has(p.views)&&p.views>0?eng(p)/p.views:null;
@@ -327,9 +328,9 @@ function summary(ps){const t=today(),c=D(UI.cur),wk=UI.m==='week',a=wk?mon(UI.cu
  else for(let x=a;x<=b;x=add(mon(x),7)){const y=add(mon(x),6)>b?b:add(mon(x),6);R+=cnt(`<button class="lnk" data-gw="${x}">${span(x,y)}</button>`,In(x,y).filter(pub))}
  const d=UI.m==='month'&&innerWidth<=760?UI.sel:t,T=In(d,d),tp=T.filter(pub),tt=T.filter(p=>!pub(p)),n=tp.filter(done).length,z=tt.filter(done).length;
  setH($('sumr'),`<div><h2>${wk?'Итоги недели, '+span(a,b):'Итоги месяца, '+MN[c.getMonth()].toLowerCase()+' '+c.getFullYear()}</h2>${P.length?`<p class="big">${pc(k/P.length,0)}</p><p>Вышло ${k} из ${plr(P.length,'поста','постов','постов')}</p>`:''}<p>${say}</p>${M.length?`<p>Просмотры: ${nf(sum(M,'views'))}, ER: ${pc(rate(M))}</p>`:k?'<p>Просмотры и ER появятся, когда внесешь замер.</p>':''}</div>
- <div>${cnt('Telegram',P.filter(p=>p.platform==='Telegram'))}${cnt('Instagram',P.filter(p=>p.platform==='Instagram'))}${cnt('Подготовка',A.filter(task))}${cnt('Продвижение',A.filter(p=>!pub(p)&&!task(p)))}${R?`<h3 style="margin-top:14px">${wk?'По дням, все записи':'По неделям, посты'}</h3>${R}`:''}</div>
+ <div>${cnt('Telegram',P.filter(p=>p.platform==='Telegram'))}${cnt('Instagram',P.filter(p=>p.platform==='Instagram'))}${cnt('Подготовка',A.filter(task))}${cnt('ВКонтакте',A.filter(vk))}${cnt('Продвижение',A.filter(p=>!pub(p)&&!task(p)&&!vk(p)))}${R?`<h3 style="margin-top:14px">${wk?'По дням, все записи':'По неделям, посты'}</h3>${R}`:''}</div>
  ${d>=a&&d<=b?`<div class="td"><h3>${d===t?'Сегодня, ':''}${hd(d)}</h3><p>${T.length?[tp.length&&`Вышло постов: ${n} из ${tp.length}`,tt.length&&`Сделано дел: ${z} из ${tt.length}`].filter(Boolean).join('. ')+'.':'На этот день ничего не запланировано.'}</p></div>`:''}`)}
-const kind=p=>task(p)?(p.platform==='Все площадки'?'Подготовка':'Подготовка для '+p.platform):p.platform==='Telegram'||p.platform==='Instagram'?'Пост в '+p.platform:p.platform||'Без площадки';
+const kind=p=>task(p)?(p.platform==='Все площадки'?'Подготовка':'Подготовка для '+p.platform):p.platform==='Telegram'||p.platform==='Instagram'?'Пост в '+p.platform:vk(p)?'Пост в ВК':p.platform||'Без площадки';
 const card=p=>{const d=p.content&&p.content!==nm(p)?p.content:'';return`<li><button data-o="${esc(p.id)}"><b>${esc(nm(p))}</b><small>${esc([done(p)?(task(p)?'Сделано':'Опубликовано'):'',kind(p),p.time,task(p)?'':p.format].filter(Boolean).join(' · '))}</small>${d?`<p>${esc(d)}</p>`:''}</button></li>`};
 function nowStrip(ps){const t=today(),td=ps.filter(p=>p.date===t),nx=td.some(p=>!done(p))?null:ps.filter(p=>okd(p.date)&&p.date>t&&!done(p)).sort((a,b)=>a.date<b.date?-1:1)[0],c=tempo(ps),l=ps.filter(late),u=tues(ps).filter(T=>T<=t&&left(ps,T)).at(-1);
  setH($('now'),`<div class="nw"><h2>Сегодня, ${hd(t)}</h2>${td.length?`<ul>${[...td].sort((a,b)=>task(a)-task(b)).map(card).join('')}</ul>`:'<p>По плану ничего нет.</p>'}${nx?`<h2>Дальше, ${hd(nx.date)}</h2><ul>${card(nx)}</ul>`:''}</div>
@@ -398,7 +399,7 @@ function tuesday(ps){const V=$('tue'),ts=tues(ps),t=today();if(okd(UI.tue)&&UI.t
 const TS=()=>({on:false,wp:true,pub:'18:00',prep:'10:00',meas:'20:00',lead:1,...get('config','tdset')});
 function items(ps){const c=TS(),t=today(),a=[];
  for(const p of ps){if(!okd(p.date))continue;const pr=p.rubric==='Продвижение';
-  a.push({k:'p-'+p.id,id:p.id,kind:'p',src:task(p)?'Подготовка':p.platform,t:task(p)?nm(p):(pr?'Продвижение: ':'Опубликовать в '+p.platform+': ')+nm(p),date:p.date,time:p.time||(task(p)?c.prep:c.pub),done:done(p)});
+  a.push({k:'p-'+p.id,id:p.id,kind:'p',src:task(p)?'Подготовка':p.platform,t:task(p)?nm(p):(pr?'Продвижение: ':'Опубликовать в '+(vk(p)?'ВК':p.platform)+': ')+nm(p),date:p.date,time:p.time||(task(p)?c.prep:c.pub),done:done(p)});
   if(c.wp&&!task(p)&&p.prep)a.push({k:'r-'+p.id,id:p.id,kind:'r',src:p.prep,t:'Подготовить к посту: '+nm(p),date:add(p.date,-c.lead),until:p.date,time:c.prep,done:!!p.prepDone||done(p)})}
  for(const T of tues(ps))if(T>=add(t,-7))a.push({k:'t-'+T,id:T,kind:'t',src:'Метрики',t:'Замерить метрики за вторник, '+hd(T),date:T,time:c.meas,done:!left(ps,T)});
  for(const x of all('tasks'))a.push({k:'k-'+x.id,id:x.id,kind:'k',src:'Моя задача',t:x.title||'Без названия',note:x.note,date:okd(x.date)?x.date:'',time:x.time||(okd(x.date)?c.prep:''),own:x.time,done:!!x.done,at:x.doneAt});
@@ -479,7 +480,7 @@ function metrics(ps){const M=$('met');if(M.contains(document.activeElement)&&doc
   const h='<tr>'+td('Неделя',(wn(w)?esc(wn(w)):'Неделя')+`<br><small style="color:var(--mut)">${w.slice(8)}.${w.slice(5,7)} – ${e.slice(8)}.${e.slice(5,7)}</small>`)+td('План',a.length)+td('Вышло',n)+td('Выполнение',pc(n/a.length,0))+td('Темп',lg?'Отстает: '+lg:n===a.length?'Выполнено':w>t0?'Впереди':'В графике')+td('Просмотры',nf(sum(a.filter(done),'views')))+td('ER',pc(rate(a.filter(done))))+td('Прирост TG',sg(T,pt))+td('Прирост IG',sg(I,pi))+'</tr>';if(T!=null)pt=T;if(I!=null)pi=I;return h}).join('');
  const pr=['Чаты и паблики','Взаимопиар'].map(k=>[k,ps.filter(p=>p.platform===k)]).filter(x=>x[1].length).map(([k,a])=>{const d=a.filter(done),u=dsum('promo',after(a));return'<tr>'+td('Канал',k)+td('План',a.length)+td('Сделано',d.length)+td('Подписки',nf(u))+td('На действие',d.length&&u!=null?nf(u/d.length):'–')+'</tr>'}).join('');
  const rs=uniq(ps.filter(pub),'rubric').map(r=>{const a=ps.filter(p=>p.rubric===r&&pub(p)),d=a.filter(p=>done(p)&&has(p.views));return{r,n:a.length,d:a.filter(done).length,e:rate(d),v:avg(d.map(p=>p.views)),c:d.length}}).sort((a,b)=>(b.e??-1)-(a.e??-1)),re=Math.max(.0001,...rs.map(r=>r.e||0));
- const pls=uniq(ps.filter(pub),'platform').map(pl=>{const a=ps.filter(p=>pub(p)&&p.platform===pl),d=a.filter(done);return`<tr>${td('Площадка',esc(pl))+td('План',a.length)+td('Вышло',d.length)+td('Просмотры',nf(sum(d,'views')))+td('Реакции',nf(sum(d,'reactions')))+td('Комментарии',nf(sum(d,'comments')))+td('Репосты',nf(sum(d,'reposts')))+td('ER',pc(rate(d)))+td('На пост',nf(avg(d.filter(p=>has(p.views)).map(p=>p.views))))+td('Подписки',nf(dsum(pl==='Instagram'?'ig':'tg')))}</tr>`}).join('');
+ const pls=uniq(ps.filter(p=>pub(p)||vk(p)),'platform').map(pl=>{const a=ps.filter(p=>(pub(p)||vk(p))&&p.platform===pl),d=a.filter(done);return`<tr>${td('Площадка',esc(pl))+td('План',a.length)+td('Вышло',d.length)+td('Просмотры',nf(sum(d,'views')))+td('Реакции',nf(sum(d,'reactions')))+td('Комментарии',nf(sum(d,'comments')))+td('Репосты',nf(sum(d,'reposts')))+td('ER',pc(rate(d)))+td('На пост',nf(avg(d.filter(p=>has(p.views)).map(p=>p.views))))+td('Подписки',nf(pl==='ВКонтакте'?null:dsum(pl==='Instagram'?'ig':'tg')))}</tr>`}).join('');
  const best=ps.filter(p=>done(p)&&er(p)!=null).sort((a,b)=>er(b)-er(a)).slice(0,5);
  const R=x=>m.pb.filter(p=>p.rubric===x),cm=a=>avg(a.map(p=>p.comments||0)),oth=x=>m.pb.filter(p=>p.rubric!==x),ratio=(a,b)=>a!=null&&b?a/b:null,x=v=>v==null?'Нет данных':'В '+nf(v)+' раза',vd=(v,g)=>v==null?'Ждем данных':v>=g?'Пока подтверждается':'Пока не подтверждается';
  const h1=ratio(rate(R('Процесс')),rate(R('Фэндом-арт'))),h5=ratio(cm(R('Интерактив')),cm(oth('Интерактив'))),h6=ratio(cm(R('Разговорные видео')),cm(oth('Разговорные видео'))),fd=uniq(m.pb,'fandom').map(f=>{const a=m.pb.filter(p=>p.fandom===f),x=dsum('tg',after(a.filter(p=>p.platform==='Telegram'))),y=dsum('ig',after(a.filter(p=>p.platform==='Instagram')));return[f,x==null&&y==null?null:(x||0)+(y||0)]}).filter(f=>f[1]!=null);
