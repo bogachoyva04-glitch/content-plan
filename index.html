@@ -168,7 +168,11 @@ details summary{min-height:44px;line-height:44px;cursor:pointer;font-weight:600;
 .sb{padding:4px 18px calc(32px + env(safe-area-inset-bottom,0px))}.sb section{padding-block:18px;border-bottom:1px solid var(--line)}.sb section:last-child{border:0}.sb h3{margin:0 0 8px;font-size:18px;font-weight:600}.sb p{margin:6px 0 10px}.sb label{margin-bottom:10px}
 .sf,.sb .fl{background:var(--soft)}.sb .fl{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;color:var(--ink);font-size:16px;cursor:pointer;margin:0;position:relative}.fl input{position:absolute;inset:0;opacity:0;margin:0}.fl:focus-within{outline:2px solid var(--btn);outline-offset:1px}
 header{padding-top:calc(14px + env(safe-area-inset-top,0px))}
-</style><script src="site.js"></script></head><body>
+/* iOS 26+: без непрозрачной закрепленной полосы сверху система размывает верх приложения с главного экрана */
+#edge{display:none}
+@media(display-mode:standalone){#edge{display:block;position:fixed;inset:0 0 auto;height:max(env(safe-area-inset-top,0px),12px);background-color:var(--band);z-index:10;pointer-events:auto}header{padding-top:calc(8px + max(env(safe-area-inset-top,0px),12px))}}
+@media(max-width:760px){.top h1{flex:1 1 calc(100% - 60px)}.top #gear{order:1}.top #sync{order:2;flex:1 1 auto}.top #undo,.top #csv,.top #new{order:3}}
+</style><script src="site.js"></script></head><body><div id="edge" aria-hidden="true"></div>
 <header><div class="wrap">
 <div class="top"><h1>Контент-план</h1><span id="sync" role="status">Загружаю…</span><button id="undo" hidden>Отменить</button><button id="csv" hidden>Скачать CSV</button><button id="gear" aria-label="Настройки" title="Настройки">⚙︎</button><button class="pri" id="new">Новый пост</button></div>
 <nav role="tablist" aria-label="Разделы"><button role="tab" data-v="calendar">Календарь</button><button role="tab" data-v="tasks">Задачи</button><button role="tab" data-v="tuesday">Вторник<span id="tbg" hidden></span></button><button role="tab" data-v="metrics">Показатели</button><button role="tab" data-v="table">Таблица</button></nav>
