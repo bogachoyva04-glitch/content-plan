@@ -1,6 +1,6 @@
 /* Прослойка сайта: вход, данные с сервера, Todoist и установка на телефон. */
 (()=>{
-const $=i=>document.getElementById(i),C=['posts','stats','config','tasks'];
+const $=i=>document.getElementById(i),C=['posts','stats','config','tasks','days'];
 const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
 class Err extends Error{constructor(code,message=code){super(message);this.code=code}}
 
@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('s-tf').onsubmit=async e=>{e.preventDefault();const k=$('s-tok').value.trim();if(!/^[\w.-]{20,200}$/.test(k))return say('s-te',MSG.token,1);say('s-te','Проверяю…');try{await td('GET','projects',{limit:1},null,k);await keep(k);$('s-tok').value='';$('s-tn').textContent='Ключ сохранен.';$('s-td').hidden=false;say('s-te','Todoist подключен. Включи отправку на вкладке «Задачи».')}catch(x){say('s-te',msg(x),1)}};
  $('s-td').onclick=async()=>{try{await keep('');$('s-tn').textContent='Ключ удален.';$('s-td').hidden=true;say('s-te','')}catch(x){say('s-te',msg(x),1)}};
  $('s-save').onclick=async()=>{await downloads.save({filename:'content-plan-'+new Date().toLocaleDateString('sv')+'.json',data:JSON.stringify({docs},null,1)});say('s-be','Копия скачана.')};
- let pend=null;$('s-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!j.docs||typeof j.docs!=='object'||Object.keys(j.docs).some(k=>!/^(posts|tasks|stats|config)\/[\w-]+$/.test(k)))throw 0;pend=j.docs;$('s-ok').hidden=false;say('s-be','Постов в копии: '+Object.keys(j.docs).filter(k=>k.startsWith('posts/')).length+'. Она заменит текущий план.')}catch{say('s-be','Это не копия контент-плана.',1)}};
+ let pend=null;$('s-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!j.docs||typeof j.docs!=='object'||Object.keys(j.docs).some(k=>!/^(posts|tasks|stats|config|days)\/[\w-]+$/.test(k)))throw 0;pend=j.docs;$('s-ok').hidden=false;say('s-be','Постов в копии: '+Object.keys(j.docs).filter(k=>k.startsWith('posts/')).length+'. Она заменит текущий план.')}catch{say('s-be','Это не копия контент-плана.',1)}};
  $('s-ok').onclick=async()=>{try{const r=await load(FILE);await save(FILE,{docs:pend},r.sha,'План восстановлен из копии');mem('cp-data',JSON.stringify(pend));location.reload()}catch(x){say('s-be',msg(x),1)}};
  $('s-copy').onclick=async()=>{try{await navigator.clipboard.writeText(key);say('s-pe','Ключ скопирован. Не пересылай его другим людям.')}catch{say('s-pe','Не получилось скопировать.',1)}};
  $('s-out').onclick=()=>{if(Q.length||pushing)return say('s-pe','Правки еще сохраняются, подожди пару секунд.',1);mem('cp-key',null);mem('cp-data',null);location.reload()};

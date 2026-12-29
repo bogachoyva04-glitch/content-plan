@@ -30,6 +30,10 @@ nav button[aria-selected=true]{background:var(--bg)}
 .now{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px 28px;padding-block:18px 14px}
 .now h2,.now p{margin:0}.now h2{font-size:14px;font-weight:500;color:var(--mut)}
 .now b{font-weight:600}.now .lnk{padding:0;min-height:32px;text-align:start;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.now>.nw{background:var(--band);border-radius:16px;padding:18px 24px 20px}.now .nw h2{font-size:20px;font-weight:600;line-height:1.25;color:var(--ink)}
+.nw ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px 28px}.nw ul+h2{margin-top:18px}.nw>p{margin-top:6px}
+.nw li button{display:block;width:100%;min-height:0;padding:0;border-radius:6px;text-align:start}.nw li button:hover{background:none}.nw li button:hover b{text-decoration:underline;text-underline-offset:4px}
+.nw li b{display:block;font-size:17px;line-height:1.3}.nw li small{display:block;font-size:14px;margin-top:3px}.nw li p{margin-top:6px;font-size:15px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:8px 12px}
 .bar h2{margin:0;font-size:20px;font-weight:600;min-width:7.6em}
 .seg{display:inline-flex;background:var(--soft);border-radius:10px}.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnk)}
@@ -81,7 +85,7 @@ main{padding-bottom:max(16px,2vw,env(safe-area-inset-bottom,0px))}
 #sumr .td{grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding-top:16px}
 /* table */
 .scroll{overflow-x:auto}
-.xl{border-collapse:separate;border-spacing:0;font-size:14px;min-width:1500px;width:100%;border:1px solid var(--line);border-radius:10px}
+.xl{border-collapse:separate;border-spacing:0;font-size:14px;min-width:1110px;width:100%;border:1px solid var(--line);border-radius:10px}
 .xl th{position:relative;text-align:start;font-weight:500;color:var(--mut);background:var(--soft);padding:0;border-bottom:1px solid var(--line);white-space:nowrap}
 .xl th button{min-height:44px;padding:0 8px;width:100%;text-align:start;border-radius:0}
 .xl td{border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);padding:0;height:44px}
@@ -91,6 +95,14 @@ main{padding-bottom:max(16px,2vw,env(safe-area-inset-bottom,0px))}
 .xl .name{position:sticky;inset-inline-start:0;background:var(--bg);z-index:1;width:290px;min-width:290px}.xl th.name{background:var(--soft)}
 .xl .name div{display:flex}.xl tr:last-child td{border-bottom:0}
 .xl td.name{border-inline-start:4px solid var(--c,var(--ot))}
+#tabl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 10px}#tabl .dl,#tabl .dn1{padding:3px 10px;border-radius:8px}
+#tabx{overflow-x:auto;overflow-y:hidden;height:16px}#tabx div{height:1px}
+.xl td.p{padding:0 5px}.xl td.p>*{min-height:34px;height:34px;padding:2px 8px;border-radius:8px;width:100%;display:block}
+.pt{background:light-dark(oklch(.915 .062 var(--h)),oklch(.37 .075 var(--h)))!important;color:light-dark(oklch(.33 .1 var(--h)),oklch(.94 .04 var(--h)));font-weight:500}
+.pn{background:var(--ots)!important}.pf{background:light-dark(#1c7a45,#2f9a5c)!important;color:light-dark(#fff,#08130c);font-weight:600}
+.dl{background:light-dark(#ffd9d4,#6b221d)!important;color:light-dark(#8f1409,#ffe1dd);font-weight:600}.dn1{background:light-dark(#ffe27a,#ffd23f)!important;color:#1f1930;font-weight:600}.xl .dn1{color-scheme:light}
+.h250{--h:250}.h0{--h:0}.h185{--h:185}.h300{--h:300}.h275{--h:275}.h25{--h:25}.h350{--h:350}.h230{--h:230}.h45{--h:45}.h170{--h:170}.h270{--h:270}.h110{--h:110}.h200{--h:200}.h70{--h:70}.h145{--h:145}.h60{--h:60}
+.xl select option{color:var(--ink);font-weight:400}
 /* metrics */
 .sec{padding-block:26px;border-top:1px solid var(--line)}#met>.sec:first-child{border:0;padding-top:16px}
 .sec h2{margin:0 0 4px;font-size:22px;line-height:1.2;font-weight:600}.sec>p,.hint{margin:0 0 14px;color:var(--mut);max-width:70ch;font-size:15px}
@@ -129,8 +141,9 @@ svg{display:block;width:100%;height:270px}svg text{font:13px "Golos Text",sans-s
 .days{display:flex;gap:6px;overflow-x:auto;padding-block:14px}.days button{flex:none;background:var(--soft)}.days button[aria-pressed=true]{background:var(--btn);color:var(--btnk)}.days small{display:block;font-size:13px;line-height:1.2}.days button{padding-block:6px;line-height:1.3}
 .flds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.flds small{display:block;margin-top:3px}
 .pm{border-top:1px solid var(--line);padding-block:14px}.pm .open{padding:0 0 8px;min-height:0;text-align:start}.pm .open small{display:block;color:var(--mut);font-size:14px}
-.pm .flds{grid-template-columns:repeat(6,minmax(0,1fr))}
+.pm .flds{grid-template-columns:repeat(5,minmax(0,1fr))}
 .need{border-color:var(--warn)}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,130px);gap:8px 12px;align-items:end;border-top:1px solid var(--line);padding-block:10px}.dr>div{align-self:center}.dr b{font-weight:600}.dr small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
 /* editor */
 dialog{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:min(620px,100vw);max-width:none;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgb(20 12 40/.45)}
@@ -142,6 +155,10 @@ label{display:block;font-size:14px;color:var(--mut)}label>:is(input,select,texta
 .note{background:var(--soft);border-radius:12px;padding:8px 10px;margin-bottom:8px}.note div{display:flex;align-items:center;font-size:14px;color:var(--mut)}.note div span{flex:1}.note textarea{border-color:transparent;background:transparent;padding:4px 0}
 .sums{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px}
 details summary{min-height:44px;line-height:44px;cursor:pointer;font-weight:600;font-size:18px}details .eb{padding:0}
+#mb,#mn hr{display:none}
+#mn{position:absolute;inset:auto;margin:0;border:0;border-radius:16px;padding:8px;background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 14px 40px rgb(20 12 40/.28)}
+#mn button{display:flex;align-items:center;width:100%;min-height:52px;padding:0 16px;border-radius:10px;font-size:18px;font-weight:500;text-align:start}#mn [aria-current]{background:var(--band);font-weight:600}
+#mbg,#mtg{min-width:24px;border-radius:12px;background:var(--sun);color:#1f1930;font-size:14px;font-weight:600;line-height:24px;padding:0 7px;text-align:center}#mtg{margin-inline-start:auto}
 #toast{position:fixed;inset:auto auto 20px 50%;translate:-50% 0;margin:0;border:0;border-radius:12px;background:var(--btn);color:var(--btnk);padding:6px 8px 6px 18px;max-width:calc(100vw - 32px)}
 #toast:popover-open{display:flex;align-items:center;gap:8px}#toast button{text-decoration:underline;font-weight:600}
 @media(max-width:960px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
@@ -159,30 +176,39 @@ details summary{min-height:44px;line-height:44px;cursor:pointer;font-weight:600;
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.tb.stack td{display:grid;grid-template-columns:9em minmax(0,1fr);border:0;padding:3px 0;text-align:start}.stack td::before{content:attr(data-l);color:var(--mut);font-size:14px}
 .st{display:none}.st.w{display:block}
 .eb .d{grid-column:span 3}}
+@media(max-width:760px){
+header{padding-bottom:14px}header nav,.top #undo,.top #csv,.top #gear{display:none}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 10px}.top{display:contents}
+.top h1{align-self:center;font-size:clamp(17px,5.6vw,22px);white-space:nowrap}.top #sync{align-self:center;text-align:end}
+#mb{order:1;display:flex;align-items:center;gap:min(12px,2.4vw);min-height:52px;padding:0 min(16px,3.2vw);border-radius:12px;background:var(--bg);font-size:18px;text-align:start}#mb b{font-weight:600;flex:1 0 auto}#mb svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.top #new{order:2;min-height:52px;border-radius:12px;padding:0 min(18px,3.8vw)}
+#mn hr{display:block;border:0;border-top:1px solid var(--line);margin:8px 16px}
+.now{gap:18px 20px}.now>.nw{padding:16px 16px 18px}.nw li p{-webkit-line-clamp:3}.dr{grid-template-columns:repeat(3,minmax(0,1fr))}.dr>div{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* сайт: вход и настройки */
 #gate{position:fixed;inset:0;z-index:50;background:var(--band);display:grid;place-items:center;padding:20px;overflow:auto}
 #gate form{background:var(--bg);border-radius:16px;padding:26px 24px;width:min(400px,100%);display:grid;gap:14px}#gate h2{font:600 24px/1.15 Unbounded,"Golos Text",sans-serif;margin:0}#gate p{margin:0}
 .bad{color:var(--warn);font-weight:500}#g-e:empty{display:none}
-#gear{padding:0;width:44px;font-size:20px}
+#gear{padding:0;width:48px;height:48px;font-size:28px;line-height:1}
 .sb{padding:4px 18px calc(32px + env(safe-area-inset-bottom,0px))}.sb section{padding-block:18px;border-bottom:1px solid var(--line)}.sb section:last-child{border:0}.sb h3{margin:0 0 8px;font-size:18px;font-weight:600}.sb p{margin:6px 0 10px}.sb label{margin-bottom:10px}
 .sf,.sb .fl{background:var(--soft)}.sb .fl{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;color:var(--ink);font-size:16px;cursor:pointer;margin:0;position:relative}.fl input{position:absolute;inset:0;opacity:0;margin:0}.fl:focus-within{outline:2px solid var(--btn);outline-offset:1px}
 header{padding-top:calc(14px + env(safe-area-inset-top,0px))}
 /* iOS 26+: без непрозрачной закрепленной полосы сверху система размывает верх приложения с главного экрана */
 #edge{display:none}
 @media(display-mode:standalone){#edge{display:block;position:fixed;inset:0 0 auto;height:max(env(safe-area-inset-top,0px),12px);background-color:var(--band);z-index:10;pointer-events:auto}header{padding-top:calc(8px + max(env(safe-area-inset-top,0px),12px))}}
-@media(max-width:760px){.top h1{flex:1 1 calc(100% - 60px)}.top #gear{order:1}.top #sync{order:2;flex:1 1 auto}.top #undo,.top #csv,.top #new{order:3}}
 </style><script src="site.js"></script></head><body><div id="edge" aria-hidden="true"></div>
 <header><div class="wrap">
 <div class="top"><h1>Контент-план</h1><span id="sync" role="status">Загружаю…</span><button id="undo" hidden>Отменить</button><button id="csv" hidden>Скачать CSV</button><button id="gear" aria-label="Настройки" title="Настройки">⚙︎</button><button class="pri" id="new">Новый пост</button></div>
 <nav role="tablist" aria-label="Разделы"><button role="tab" data-v="calendar">Календарь</button><button role="tab" data-v="tasks">Задачи</button><button role="tab" data-v="tuesday">Вторник<span id="tbg" hidden></span></button><button role="tab" data-v="metrics">Показатели</button><button role="tab" data-v="table">Таблица</button></nav>
+<button id="mb" aria-haspopup="true" aria-expanded="false" aria-controls="mn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg><b id="mbt">Календарь</b><span id="mbg" hidden></span></button>
 </div></header>
+<div id="mn" popover aria-label="Меню"><button data-v="calendar">Календарь</button><button data-v="tasks">Задачи</button><button data-v="tuesday">Вторник<span id="mtg" hidden></span></button><button data-v="metrics">Показатели</button><button data-v="table">Таблица</button><hr id="mhr"><button id="m-undo">Отменить правку</button><button id="m-csv">Скачать CSV</button><button id="m-gear">Настройки</button></div>
 <main class="wrap">
 <div id="now" class="now"></div>
 <div class="bar" id="cb"><button class="ic" id="prev" aria-label="Назад">‹</button><button class="ic" id="next" aria-label="Вперед">›</button><h2 id="ct"></h2><button id="tod">Сегодня</button><span class="grow"></span><span class="seg" id="mode"><button data-m="month">Месяц</button><button data-m="week">Неделя</button><button data-m="list">Список</button></span></div>
 <div class="bar" id="fb"><input id="q" type="search" placeholder="Поиск по постам" aria-label="Поиск"><select id="fp" aria-label="Площадка"></select><select id="fr" aria-label="Рубрика"></select><select id="fs" aria-label="Статус"></select><button id="fx" hidden>Сбросить</button></div>
 <div id="cal"></div><div id="dayl"></div><section id="sumr" aria-label="Итоги за период"></section>
-<div id="tab" class="scroll"></div>
+<p id="tabl" class="hint" hidden><span class="dl">Дата прошла</span> <span class="dn1">Ближайшая дата</span> <span>Остальные цифры и заметки лежат в карточке поста: кнопка ›</span></p><div id="tabx" hidden aria-hidden="true"><div></div></div><div id="tab" class="scroll"></div>
 <div id="tsk"><form id="qa" class="qa"><label>Новая задача<input id="qa-t" placeholder="Например: написать сценарий к Reels"></label><label>Дата<input id="qa-d" type="date"></label><label>Время<input id="qa-h" type="time"></label><button class="pri">Добавить</button></form><div class="tk"><div id="tl2"></div><aside id="td"></aside></div></div><div id="tue"></div><div id="met"></div>
 </main>
 <datalist id="dl-r"></datalist><datalist id="dl-f"></datalist><datalist id="dl-fd"></datalist>
@@ -201,7 +227,7 @@ header{padding-top:calc(14px + env(safe-area-inset-top,0px))}
 <h3>Результат</h3>
 <label>Ссылка на публикацию<input id="f-link" data-f="link" type="url" placeholder="https://"></label><div id="e-link" hidden></div>
 <label class="d">Просмотры за 7 дней<input id="f-views" data-f="views" inputmode="numeric"></label><label class="d">Реакции, лайки<input id="f-reactions" data-f="reactions" inputmode="numeric"></label><label class="d">Комментарии<input id="f-comments" data-f="comments" inputmode="numeric"></label>
-<label class="d">Репосты<input id="f-reposts" data-f="reposts" inputmode="numeric"></label><label class="d">Сохранения<input id="f-saves" data-f="saves" inputmode="numeric"></label><label class="d">Новые подписчики<input id="f-subs" data-f="subs" inputmode="numeric"></label>
+<label class="d">Репосты<input id="f-reposts" data-f="reposts" inputmode="numeric"></label><label class="d">Сохранения<input id="f-saves" data-f="saves" inputmode="numeric"></label>
 <label class="d">Досмотр видео, %<input id="f-retention" data-f="retention" inputmode="decimal"></label>
 <div class="sums" id="e-sum"></div>
 <details><summary>Аудитория и цель</summary><div class="eb"><label class="h">Для кого<input id="f-segment" data-f="segment"></label><label class="h">Цель<input id="f-goal" data-f="goal"></label><label>Задача аудитории<textarea id="f-job" data-f="job" rows="3"></textarea></label><label>Призыв<input id="f-cta" data-f="cta"></label></div></details>
@@ -234,7 +260,7 @@ const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem('cp-'+k);loca
 
 /* состояние и запись */
 let db=null,dl=null,ready=false,failed=false,UI={v:'calendar',m:mem('mode')||'month',cur:today(),sel:today(),open:null,cp:0,te:null,tue:null,sort:['date',1],q:'',fp:'',fr:'',fs:''};
-const base={posts:new Map,tasks:new Map,stats:new Map,config:new Map},Q=new Map,FL=new Map,err=new Map,undo=[],fresh=new Set;
+const base={posts:new Map,tasks:new Map,stats:new Map,config:new Map,days:new Map},Q=new Map,FL=new Map,err=new Map,undo=[],fresh=new Set;
 const path=(c,i)=>c+'/'+i;
 function get(c,i){let d=base[c].get(i);for(const M of[FL,Q]){const o=M.get(path(c,i));if(o)d=o.k==='delete'?null:o.k==='set'?o.d:{...d,...o.d}}return d||null}
 function all(c){const ids=new Set(base[c].keys());for(const M of[FL,Q])for(const k of M.keys())if(k.startsWith(c+'/'))ids.add(k.slice(c.length+1));return[...ids].map(id=>{const d=get(c,id);return d&&{...d,id}}).filter(Boolean)}
@@ -303,25 +329,42 @@ function summary(ps){const t=today(),c=D(UI.cur),wk=UI.m==='week',a=wk?mon(UI.cu
  setH($('sumr'),`<div><h2>${wk?'Итоги недели, '+span(a,b):'Итоги месяца, '+MN[c.getMonth()].toLowerCase()+' '+c.getFullYear()}</h2>${P.length?`<p class="big">${pc(k/P.length,0)}</p><p>Вышло ${k} из ${plr(P.length,'поста','постов','постов')}</p>`:''}<p>${say}</p>${M.length?`<p>Просмотры: ${nf(sum(M,'views'))}, ER: ${pc(rate(M))}</p>`:k?'<p>Просмотры и ER появятся, когда внесешь замер.</p>':''}</div>
  <div>${cnt('Telegram',P.filter(p=>p.platform==='Telegram'))}${cnt('Instagram',P.filter(p=>p.platform==='Instagram'))}${cnt('Подготовка',A.filter(task))}${cnt('Продвижение',A.filter(p=>!pub(p)&&!task(p)))}${R?`<h3 style="margin-top:14px">${wk?'По дням, все записи':'По неделям, посты'}</h3>${R}`:''}</div>
  ${d>=a&&d<=b?`<div class="td"><h3>${d===t?'Сегодня, ':''}${hd(d)}</h3><p>${T.length?[tp.length&&`Вышло постов: ${n} из ${tp.length}`,tt.length&&`Сделано дел: ${z} из ${tt.length}`].filter(Boolean).join('. ')+'.':'На этот день ничего не запланировано.'}</p></div>`:''}`)}
-function nowStrip(ps){const t=today(),td=ps.filter(p=>p.date===t),nx=td.find(p=>!done(p))||ps.find(p=>p.date>t&&!done(p)),c=tempo(ps),l=ps.filter(late),u=tues(ps).filter(T=>T<=t&&left(ps,T)).at(-1);
- setH($('now'),`<div><h2>${nx?(nx.date===t?'Сегодня':'Дальше, '+hd(nx.date)):'Ближайшие посты'}</h2>${nx?`<button class="lnk" data-o="${esc(nx.id)}">${esc((KS[nx.platform]||nx.platform)+': '+nm(nx))}</button>`:'<p>Запланированных постов нет</p>'}</div>
- <div><h2>Контент-план</h2><p><b>${pc(c.v,0)}, ${c.n} из ${c.all}</b><br>${c.s}${l.length?`<br><button class="lnk" id="golate">Не отмечено: ${l.length}</button>`:''}</p></div><div><h2>Задачи</h2><p><button class="lnk" data-v="tasks">На сегодня: ${items(ps).filter(i=>!i.done&&i.date===t).length}</button></p><h2>Замер по вторникам</h2>${u?`<button class="lnk" data-tue="${u}">Заполнить за ${hd(u)}</button>`:`<p><b>${tues(ps).some(T=>T<=t)?'Все заполнено':'Первый '+hd(tues(ps)[0])}</b></p>`}</div>`)}
+const kind=p=>task(p)?(p.platform==='Все площадки'?'Подготовка':'Подготовка для '+p.platform):p.platform==='Telegram'||p.platform==='Instagram'?'Пост в '+p.platform:p.platform||'Без площадки';
+const card=p=>{const d=p.content&&p.content!==nm(p)?p.content:'';return`<li><button data-o="${esc(p.id)}"><b>${esc(nm(p))}</b><small>${esc([done(p)?(task(p)?'Сделано':'Опубликовано'):'',kind(p),p.time,task(p)?'':p.format].filter(Boolean).join(' · '))}</small>${d?`<p>${esc(d)}</p>`:''}</button></li>`};
+function nowStrip(ps){const t=today(),td=ps.filter(p=>p.date===t),nx=td.some(p=>!done(p))?null:ps.filter(p=>okd(p.date)&&p.date>t&&!done(p)).sort((a,b)=>a.date<b.date?-1:1)[0],c=tempo(ps),l=ps.filter(late),u=tues(ps).filter(T=>T<=t&&left(ps,T)).at(-1);
+ setH($('now'),`<div class="nw"><h2>Сегодня, ${hd(t)}</h2>${td.length?`<ul>${[...td].sort((a,b)=>task(a)-task(b)).map(card).join('')}</ul>`:'<p>По плану ничего нет.</p>'}${nx?`<h2>Дальше, ${hd(nx.date)}</h2><ul>${card(nx)}</ul>`:''}</div>
+ <div><h2>Контент-план</h2><p><b>${pc(c.v,0)}, ${c.n} из ${c.all}</b><br>${c.s}${l.length?`<br><button class="lnk" id="golate">Не отмечено: ${l.length}</button>`:''}</p></div><div><h2>Задачи</h2><p><button class="lnk" data-v="tasks">На сегодня: ${items(ps).filter(i=>!i.done&&i.date===t).length}</button></p><h2>Подписки за сегодня</h2><p><button class="lnk" data-dsub="1">${dv(t,'tg')==null&&dv(t,'ig')==null?'Записать':'TG '+nf(dv(t,'tg'))+', IG '+nf(dv(t,'ig'))}</button></p><h2>Замер по вторникам</h2>${u?`<button class="lnk" data-tue="${u}">Заполнить за ${hd(u)}</button>`:`<p><b>${tues(ps).some(T=>T<=t)?'Все заполнено':'Первый '+hd(tues(ps)[0])}</b></p>`}</div>`)}
 
 /* таблица */
-const COL=[['title','Пост'],['date','Дата','date'],['platform','Площадка',PL],['rubric','Рубрика','r'],['status','Статус',ST],['views','Просмотры','n'],['reactions','Реакции','n'],['comments','Коммент.','n'],['reposts','Репосты','n'],['saves','Сохран.','n'],['er','ER','c'],['subs','Подписки','n'],['notes','Заметки','c']];
-const val=(p,k)=>k==='er'?er(p):k==='notes'?(p.notes||[]).length:p[k];
-const cell=(p,k)=>k==='er'?pc(er(p)):(p.notes||[]).length||'';
+const COL=[['title','Пост'],['date','Дата','date'],['platform','Площадка',PL],['rubric','Рубрика',RU],['status','Статус',ST],['views','Просмотры','n'],['reactions','Реакции','n'],['er','ER','c']];
+const HUE={Telegram:'t250','Instagram':'t0','Чаты и паблики':'t185','Взаимопиар':'t300','ВКонтакте':'t275',Pinterest:'t25','Все площадки':'t',
+ 'Фэндом-арт':'t350','Процесс':'t230','Разговорные видео':'t300','Тренды':'t45','Интерактив':'t170','Об авторе':'t270','Ориджиналы':'t110','Продвижение':'t200','Подготовка':'t',
+ 'Идея':'t','В работе':'t70','Готово':'t145','Опубликовано':'f150'};
+const near=()=>all('posts').filter(p=>okd(p.date)&&p.date>=today()&&!done(p)).map(p=>p.date).sort()[0];
+const tint=(p,k,n)=>k==='date'?(late(p)?'dl':okd(p.date)&&p.date===n&&!done(p)?'dn1':''):(h=>h?(h[0]==='f'?'pf':h==='t'?'pn':'pt h'+h.slice(1)):p[k]?'pt h60':'')(HUE[p[k]]);
+const tipd=c=>c==='dl'?'Просрочено':c==='dn1'?'Ближайшая дата':'';
+const val=(p,k)=>k==='er'?er(p):p[k];
+const cell=p=>pc(er(p));
 let tdirty=false;
-function table(ps){const T=$('tab'),A=document.activeElement;
- if(T.contains(A)&&A.dataset.f){tdirty=true;for(const p of ps)for(const e of T.querySelectorAll(`[data-r="${CSS.escape(p.id)}"]`)){if(e===A)continue;const k=e.dataset.f;if(k)e.value=p[k]??'';else e.textContent=cell(p,e.dataset.c)}return}
+function table(ps){const T=$('tab'),A=document.activeElement,N=near();
+ if(T.contains(A)&&A.dataset.f){tdirty=true;for(const p of ps)for(const e of T.querySelectorAll(`[data-r="${CSS.escape(p.id)}"]`)){const k=e.dataset.f;if(k==='date'||Array.isArray(COL.find(c=>c[0]===k)?.[2])){e.className=tint(p,k,N);if(k==='date')e.title=tipd(e.className)}if(e===A)continue;if(k)e.value=p[k]??'';else e.textContent=cell(p,e.dataset.c)}return}
  tdirty=false;const[s,dir]=UI.sort;ps=[...ps].sort((a,b)=>{let x=val(a,s),y=val(b,s);if(x==null||x==='')return y==null||y===''?0:1;if(y==null||y==='')return-1;return(typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'ru'))*dir});
- const W={date:140,platform:140,rubric:160,status:135};
+ const W={date:146,platform:158,rubric:190,status:150,views:96,reactions:88,er:76};
  setH(T,ps.length?`<table class="xl"><thead><tr>${COL.map(([k,t])=>`<th class="${k==='title'?'name':''}" style="${W[k]?`width:${W[k]}px`:''}" aria-sort="${s===k?dir>0?'ascending':'descending':'none'}"><button data-s="${k}">${t}${s===k?dir>0?' ↑':' ↓':''}</button></th>`).join('')}</tr></thead><tbody>${ps.map(p=>`<tr>${COL.map(([k,t,y])=>{const id=esc(p.id),a=`data-r="${id}" data-f="${k}" aria-label="${t}: ${esc(nm(p))}"`;
- return k==='title'?`<td class="name ${cls(p)}"><div><input ${a} value="${esc(p.title)}"><button class="ic" data-o="${id}" aria-label="Открыть карточку: ${esc(nm(p))}">›</button></div></td>`:Array.isArray(y)?`<td><select ${a}>${opt(y.includes(p[k])?y:[...y,p[k]||''],p[k])}</select></td>`:y==='c'?`<td class="c" data-r="${id}" data-c="${k}">${cell(p,k)}</td>`:`<td class="${y==='n'?'n':''}"><input ${a} ${y==='date'?'type="date"':y==='n'?'inputmode="numeric"':'list="dl-r"'} value="${esc(p[k])}"></td>`}).join('')}</tr>`).join('')}</tbody></table>`:'<p class="empty">По этим условиям постов нет. Сбрось фильтры или добавь новый пост.</p>')}
+ return k==='title'?`<td class="name ${cls(p)}"><div><input ${a} value="${esc(p.title)}"><button class="ic" data-o="${id}" aria-label="Открыть карточку: ${esc(nm(p))}">›</button></div></td>`:Array.isArray(y)?`<td class="p"><select ${a} class="${tint(p,k,N)}">${opt(y.includes(p[k])?y:[...y,p[k]||''],p[k])}</select></td>`:y==='c'?`<td class="c" data-r="${id}" data-c="${k}">${cell(p,k)}</td>`:`<td class="${y==='n'?'n':'p'}"><input ${a} ${y==='date'?`type="date" class="${tint(p,k,N)}" title="${tipd(tint(p,k,N))}"`:'inputmode="numeric"'} value="${esc(p[k])}"></td>`}).join('')}</tr>`).join('')}</tbody></table>`:'<p class="empty">По этим условиям постов нет. Сбрось фильтры или добавь новый пост.</p>');bars()}
+function bars(){const T=$('tab'),B=$('tabx'),o=UI.v==='table'&&T.scrollWidth>T.clientWidth+1;B.hidden=!o;if(o){B.firstChild.style.width=T.scrollWidth+'px';B.scrollLeft=T.scrollLeft}}
+$('tab').addEventListener('scroll',()=>{if(Math.abs($('tabx').scrollLeft-$('tab').scrollLeft)>1)$('tabx').scrollLeft=$('tab').scrollLeft});$('tabx').addEventListener('scroll',()=>{if(Math.abs($('tabx').scrollLeft-$('tab').scrollLeft)>1)$('tab').scrollLeft=$('tabx').scrollLeft});
 
 /* вторники */
 const SL=[['tg','Подписчики Telegram'],['ig','Подписчики Instagram'],['unsub','Отписки Telegram за неделю'],['fromIg','Пришли в Telegram из Instagram'],['active','Участники за неделю']];
-const PM=[['views','Просмотры'],['reactions','Реакции, лайки'],['comments','Комментарии'],['reposts','Репосты'],['saves','Сохранения'],['subs','Новые подписчики']];
+const PM=[['views','Просмотры'],['reactions','Реакции, лайки'],['comments','Комментарии'],['reposts','Репосты'],['saves','Сохранения']];
+const DK=[['tg','Telegram'],['ig','Instagram'],['promo','Из чатов и пиара']];
+const oldS=(x,k)=>{const a=posts().filter(p=>p.date===x&&has(p.subs)&&(k==='ig'?p.platform==='Instagram':k==='promo'?p.rubric==='Продвижение':p.platform!=='Instagram'));return a.length?sum(a,'subs'):null};
+const dv=(x,k)=>{const v=get('days',x)?.[k];return has(v)?v:oldS(x,k)};
+const sdays=()=>[...new Set([...all('days').map(d=>d.id),...posts().filter(p=>okd(p.date)&&has(p.subs)).map(p=>p.date)])];
+const dsum=(k,X=sdays())=>{const a=[...X].map(x=>dv(x,k)).filter(has);return a.length?a.reduce((n,v)=>n+v,0):null};
+const after=a=>new Set(a.filter(p=>done(p)&&okd(p.date)).flatMap(p=>[p.date,add(p.date,1)]));
+function setD(x,d){return get('days',x)?put('days',x,'update',d):put('days',x,'set',{date:x,tg:null,ig:null,promo:null,...d})}
 const pf=p=>PM.filter(f=>f[0]!=='saves'||p.platform!=='Telegram'),mp=p=>done(p)&&okd(p.date)&&!task(p);
 function tues(ps){const d=[...ps.filter(p=>pub(p)&&okd(p.date)).map(p=>p.date),today()].sort()[0];let T=add(mon(d),1);if(T<d)T=add(T,7);const a=[];do{a.push(T);T=add(T,7)}while(a.at(-1)<=today()&&a.length<300);return a}
 const chk=T=>all('stats').find(s=>s.date===T),age=(p,T)=>Math.round((D(T)-D(p.date))/864e5);
@@ -333,10 +376,12 @@ function setS(T,d){const c=chk(T);return c?put('stats',c.id,'update',d):put('sta
 function setP(T,id,d){const p=get('posts',id);if(!p)return;const o=chk(T)?.posts||{};if(!setS(T,{posts:{...o,[id]:{...o[id],...d}}}))return;
  if(!all('stats').some(s=>s.date>T&&s.posts?.[id]&&Object.values(s.posts[id]).some(has)))put('posts',id,'update',d,true)}
 let udirty=false;
-function badge(ps){const n=tues(ps).filter(T=>T<=today()&&left(ps,T)).length;$('tbg').hidden=!n;$('tbg').textContent=n||'';$('tbg').title='Вторников с пустыми полями: '+n}
+function badge(ps){const n=tues(ps).filter(T=>T<=today()&&left(ps,T)).length;$('tbg').hidden=!n;$('tbg').textContent=n||'';$('tbg').title='Вторников с пустыми полями: '+n;for(const i of['mbg','mtg']){$(i).hidden=!n||i==='mbg'&&UI.v==='tuesday';$(i).textContent=n||'';$(i).title=$('tbg').title}
+ for(const b of $('mn').querySelectorAll('[data-v]')){if(b.dataset.v===UI.v){b.setAttribute('aria-current','page');$('mbt').textContent=b.firstChild.data}else b.removeAttribute('aria-current')}}
 function tuesday(ps){const V=$('tue'),ts=tues(ps),t=today();if(okd(UI.tue)&&UI.tue>ts.at(-1)&&D(UI.tue).getDay()===2)ts.push(UI.tue);if(!ts.includes(UI.tue))UI.tue=ts.filter(T=>T<=t&&left(ps,T)).at(-1)||ts.filter(T=>T<=t).at(-1)||ts[0];const T=UI.tue,A=document.activeElement;
  if(V.contains(A)&&A.matches('input')){udirty=true;$('tl').textContent=lt(left(ps,T));return}udirty=false;
  const c=chk(T)||{},prev=[...stats()].reverse().find(x=>x.date<T),fu=fin(ps,T),fr=frs(ps,T),n=left(ps,T),soon=T>t;
+ const dd=[];for(let i=-6;i<=0;i++)if(add(T,i)<=t)dd.unshift(add(T,i));
  const line=(p,must)=>`<div class="pm ${cls(p)}"><button class="open" data-o="${esc(p.id)}">${esc(nm(p))}<small class="dot">${esc(p.platform)}, вышел ${hd(p.date)}</small></button><div class="flds">${pf(p).map(([k,l])=>{const v=mv(p,T,k);return`<label>${l}<input id="u-${esc(p.id)}-${k}" data-up="${esc(p.id)}" data-k="${k}" inputmode="numeric" class="${must&&v==null?'need':''}" value="${v??''}" placeholder="${v==null&&has(p[k])?'было '+p[k]:''}"></label>`}).join('')}</div></div>`;
  const g=(k,b)=>has(c[k])&&prev&&has(prev[k])?(c[k]>prev[k]?'+':c[k]<prev[k]?'−':'')+Math.abs(c[k]-prev[k]):'–',wp=plan(ps.filter(p=>p.date>=add(T,-7)&&p.date<T));
  V._h=null;setH(V,`<div class="days" role="group" aria-label="Вторники">${ts.map(x=>{const m=left(ps,x);return`<button data-tue="${x}" aria-pressed="${x===T}">${hd(x)}<small>${x>t?'впереди':m?'заполнить':'✓ готово'}</small></button>`}).join('')}</div>
@@ -346,6 +391,7 @@ function tuesday(ps){const V=$('tue'),ts=tues(ps),t=today();if(okd(UI.tue)&&UI.t
  <h3 style="font-size:18px;font-weight:600;margin:26px 0 8px">Посты: итог за 7 дней</h3>${fu.length?fu.map(p=>line(p,1)).join(''):'<p class="hint">'+(soon?'Здесь появятся посты, которым исполнится 7 дней.':'К этому вторнику нет вышедших постов старше 7 дней. Если пост вышел, отметь его опубликованным в календаре.')+'</p>'}
  ${fr.length?`<h3 style="font-size:18px;font-weight:600;margin:26px 0 2px">Свежие посты, по желанию</h3><p class="hint">Им меньше 7 дней. Эти цифры промежуточные, итоговые впишешь в следующий вторник.</p>${fr.map(p=>line(p,0)).join('')}`:''}
  ${n&&!soon?'<button id="zero" style="background:var(--soft);margin-top:12px">Поставить 0 в остальных пустых полях</button><p class="hint" style="margin-top:6px">Подписчиков и просмотры впиши сама: их кнопка не трогает.</p>':''}</section>
+ <section class="sec" id="dsub"><h2>Подписки по дням</h2><p>Сколько человек подписалось за день. Заполняй, когда удобно, пустые дни не мешают. В третьем поле те, кто пришел из чатов и взаимопиара: они уже входят в число Telegram.</p>${dd.length?dd.map(x=>`<div class="dr"><div><b>${wd(x)}, ${hd(x)}</b><small>${esc(ps.filter(p=>p.date===x&&mp(p)).map(p=>(KS[p.platform]||p.platform)+': '+nm(p)).join('; ')||'Постов не выходило')}</small></div>${DK.map(([k,l])=>`<label>${l}<input id="u-d-${x}-${k}" data-ud="${x}" data-k="${k}" inputmode="numeric" value="${dv(x,k)??''}"></label>`).join('')}</div>`).join('')+`<p class="hint">Всего за эти дни: Telegram ${nf(dsum('tg',dd))}, Instagram ${nf(dsum('ig',dd))}.</p>`:'<p class="hint">Эта неделя еще не началась.</p>'}</section>
  <section class="sec"><h2>Что изменилось за неделю</h2><div class="kpi" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><h3>Telegram</h3><div class="v">${g('tg')}</div><small>подписчиков</small></div><div><h3>Instagram</h3><div class="v">${g('ig')}</div><small>подписчиков</small></div><div><h3>План</h3><div class="v">${wp.due?wp.pubd+' из '+wp.due:'–'}</div><small>вышло за 7 дней до замера</small></div></div></section>
  <section class="sec"><h2>Все замеры каналов</h2><table class="tb l stack"><thead><tr><th>Дата<th>Подписчики TG<th>Подписчики IG<th>Отписки TG<th>В TG из IG<th>Участники TG<th></tr></thead><tbody>${stats().map(s=>`<tr>${[hd(s.date),...SN.map(k=>nf(s[k]))].map((v,i)=>`<td data-l="${['Дата','Подписчики TG','Подписчики IG','Отписки TG','В TG из IG','Участники TG'][i]}">${v}</td>`).join('')}<td data-l=""><button data-sd="${esc(s.id)}" aria-label="Удалить замер за ${hd(s.date)}">Удалить</button></td></tr>`).join('')}</tbody></table></section>`)}
 /* задачи */
@@ -419,7 +465,7 @@ const CP=[['2027-01-25','25 января'],['2027-03-31','31 марта']];
 function calc(ps){const S=stats(),last=k=>[...S].reverse().find(s=>has(s[k]))?.[k]??null,st=get('config','main')?.start||{},pb=ps.filter(p=>done(p)&&has(p.views)),tg=pb.filter(p=>p.platform==='Telegram'),ig=pb.filter(p=>p.platform==='Instagram');
  const errs=tg.map(p=>{const a=S.filter(s=>has(s.tg)&&s.tg>0),s=[...a].reverse().find(s=>s.date<=add(p.date,7))||a[0];return s?p.views/s.tg:null}).filter(x=>x!=null);
  const T=last('tg'),I=last('ig'),nT=T!=null&&has(st.tg)?T-st.tg:null,fi=S.some(s=>has(s.fromIg))?sum(S,'fromIg'):null,ac=[...S].reverse().find(s=>has(s.active)&&has(s.tg)&&s.tg>0),m=S.filter(s=>s.date>add(today(),-30)&&has(s.unsub)),un=m.length?sum(m,'unsub'):null;
- return{S,st,pb,tg:T,ig:I!=null&&has(st.ig)?I-st.ig:null,err:avg(errs),er:rate(ig),ertg:rate(tg),vpp:avg(tg.map(p=>p.views)),promo:ps.some(p=>p.rubric==='Продвижение'&&has(p.subs))?sum(ps.filter(p=>p.rubric==='Продвижение'),'subs'):null,core:ac?ac.active/ac.tg:null,plan:plan(ps).v,share:fi!=null&&nT>0?fi/nT:null,unsub:un,unsubp:un!=null&&T?un/T:null}}
+ return{S,st,pb,tg:T,ig:I!=null&&has(st.ig)?I-st.ig:null,err:avg(errs),er:rate(ig),ertg:rate(tg),vpp:avg(tg.map(p=>p.views)),promo:dsum('promo'),core:ac?ac.active/ac.tg:null,plan:plan(ps).v,share:fi!=null&&nT>0?fi/nT:null,unsub:un,unsubp:un!=null&&T?un/T:null}}
 function kpis(m){const k2=UI.cp===1;return[
  ['tg','Подписчики Telegram','Из последнего замера',m.tg],['ig','Новые в Instagram','Сверх стартовых '+(m.st.ig??'–'),m.ig],['err','ERR в Telegram','Просмотры за 7 дней ÷ подписчики, среднее по постам',m.err,'%'],['ertg','ER в Telegram','Реакции, комментарии и репосты ÷ просмотры',m.ertg,'%'],['er','ER в Instagram','Лайки, комментарии, сохранения и репосты ÷ охват',m.er,'%'],
  ['vpp','Просмотров на пост в Telegram','В среднем по вышедшим постам',m.vpp],['promo','Подписчики из продвижения','Чаты, паблики и взаимопиар',m.promo],['core','Активное ядро','Участники ÷ подписчики Telegram',m.core,'%'],['share','Пришли из Instagram','Доля среди новых подписчиков Telegram',m.share,'%'],['unsub','Отписки за 30 дней',k2?'Доля от подписчиков Telegram':'Количество в Telegram',k2?m.unsubp:m.unsub,k2?'%':'',1]]}
@@ -431,14 +477,14 @@ function metrics(ps){const M=$('met');if(M.contains(document.activeElement)&&doc
  let pt=m.st.tg??null,pi=m.st.ig??null;const sg=(a,b)=>has(a)&&has(b)?(a>b?'+':a<b?'−':'')+Math.abs(a-b):'–',t0=today();
  const wh=Object.keys(wk).sort().map(w=>{const a=wk[w],n=a.filter(done).length,e=add(w,6),L=[...m.S].reverse(),x=k=>L.find(q=>q.date>=w&&q.date<=e&&has(q[k]))?.[k]??null,T=x('tg'),I=x('ig'),lg=a.filter(late).length;
   const h='<tr>'+td('Неделя',(wn(w)?esc(wn(w)):'Неделя')+`<br><small style="color:var(--mut)">${w.slice(8)}.${w.slice(5,7)} – ${e.slice(8)}.${e.slice(5,7)}</small>`)+td('План',a.length)+td('Вышло',n)+td('Выполнение',pc(n/a.length,0))+td('Темп',lg?'Отстает: '+lg:n===a.length?'Выполнено':w>t0?'Впереди':'В графике')+td('Просмотры',nf(sum(a.filter(done),'views')))+td('ER',pc(rate(a.filter(done))))+td('Прирост TG',sg(T,pt))+td('Прирост IG',sg(I,pi))+'</tr>';if(T!=null)pt=T;if(I!=null)pi=I;return h}).join('');
- const pr=['Чаты и паблики','Взаимопиар'].map(k=>[k,ps.filter(p=>p.platform===k)]).filter(x=>x[1].length).map(([k,a])=>{const d=a.filter(done),u=sum(d,'subs');return'<tr>'+td('Канал',k)+td('План',a.length)+td('Сделано',d.length)+td('Подписчики',u)+td('На действие',d.length?nf(u/d.length):'–')+'</tr>'}).join('');
+ const pr=['Чаты и паблики','Взаимопиар'].map(k=>[k,ps.filter(p=>p.platform===k)]).filter(x=>x[1].length).map(([k,a])=>{const d=a.filter(done),u=dsum('promo',after(a));return'<tr>'+td('Канал',k)+td('План',a.length)+td('Сделано',d.length)+td('Подписки',nf(u))+td('На действие',d.length&&u!=null?nf(u/d.length):'–')+'</tr>'}).join('');
  const rs=uniq(ps.filter(pub),'rubric').map(r=>{const a=ps.filter(p=>p.rubric===r&&pub(p)),d=a.filter(p=>done(p)&&has(p.views));return{r,n:a.length,d:a.filter(done).length,e:rate(d),v:avg(d.map(p=>p.views)),c:d.length}}).sort((a,b)=>(b.e??-1)-(a.e??-1)),re=Math.max(.0001,...rs.map(r=>r.e||0));
- const pls=uniq(ps.filter(pub),'platform').map(pl=>{const a=ps.filter(p=>pub(p)&&p.platform===pl),d=a.filter(done);return`<tr>${td('Площадка',esc(pl))+td('План',a.length)+td('Вышло',d.length)+td('Просмотры',nf(sum(d,'views')))+td('Реакции',nf(sum(d,'reactions')))+td('Комментарии',nf(sum(d,'comments')))+td('Репосты',nf(sum(d,'reposts')))+td('ER',pc(rate(d)))+td('На пост',nf(avg(d.filter(p=>has(p.views)).map(p=>p.views))))+td('Подписки',nf(sum(d,'subs')))}</tr>`}).join('');
+ const pls=uniq(ps.filter(pub),'platform').map(pl=>{const a=ps.filter(p=>pub(p)&&p.platform===pl),d=a.filter(done);return`<tr>${td('Площадка',esc(pl))+td('План',a.length)+td('Вышло',d.length)+td('Просмотры',nf(sum(d,'views')))+td('Реакции',nf(sum(d,'reactions')))+td('Комментарии',nf(sum(d,'comments')))+td('Репосты',nf(sum(d,'reposts')))+td('ER',pc(rate(d)))+td('На пост',nf(avg(d.filter(p=>has(p.views)).map(p=>p.views))))+td('Подписки',nf(dsum(pl==='Instagram'?'ig':'tg')))}</tr>`}).join('');
  const best=ps.filter(p=>done(p)&&er(p)!=null).sort((a,b)=>er(b)-er(a)).slice(0,5);
  const R=x=>m.pb.filter(p=>p.rubric===x),cm=a=>avg(a.map(p=>p.comments||0)),oth=x=>m.pb.filter(p=>p.rubric!==x),ratio=(a,b)=>a!=null&&b?a/b:null,x=v=>v==null?'Нет данных':'В '+nf(v)+' раза',vd=(v,g)=>v==null?'Ждем данных':v>=g?'Пока подтверждается':'Пока не подтверждается';
- const h1=ratio(rate(R('Процесс')),rate(R('Фэндом-арт'))),h5=ratio(cm(R('Интерактив')),cm(oth('Интерактив'))),h6=ratio(cm(R('Разговорные видео')),cm(oth('Разговорные видео'))),fd=uniq(m.pb,'fandom').map(f=>[f,sum(m.pb.filter(p=>p.fandom===f),'subs')]);
+ const h1=ratio(rate(R('Процесс')),rate(R('Фэндом-арт'))),h5=ratio(cm(R('Интерактив')),cm(oth('Интерактив'))),h6=ratio(cm(R('Разговорные видео')),cm(oth('Разговорные видео'))),fd=uniq(m.pb,'fandom').map(f=>{const a=m.pb.filter(p=>p.fandom===f),x=dsum('tg',after(a.filter(p=>p.platform==='Telegram'))),y=dsum('ig',after(a.filter(p=>p.platform==='Instagram')));return[f,x==null&&y==null?null:(x||0)+(y||0)]}).filter(f=>f[1]!=null);
  const hy=[['H1. Процесс вовлекает сильнее готовой работы','ER процесса выше ER фэндом-арта на 20%',x(h1),vd(h1,1.2)],
- ['H2. Разные фэндомы приводят разных людей','Каждый фэндом приносит подписчиков',fd.length?fd.map(([f,n])=>esc(f)+': '+n).join(', '):'Нет данных',fd.length<2?'Ждем данных':vd(Math.min(...fd.map(f=>f[1])),1)],
+ ['H2. Разные фэндомы приводят разных людей','Есть подписки в день поста по фэндому или на следующий',fd.length?fd.map(([f,n])=>esc(f)+': '+n).join(', '):'Нет данных',fd.length<2?'Ждем данных':vd(Math.min(...fd.map(f=>f[1])),1)],
  ['H3. Instagram приводит в Telegram','Из Instagram пришло от 15% новых подписчиков',pc(m.share),vd(m.share,.15)],['H4. Одна работа дает 6–8 постов','План выполнен на 80% и больше',pc(m.plan),vd(m.plan,.8)],
  ['H5. Интерактив создает активное ядро','Ядро от 20%, комментариев вдвое больше',m.core==null&&h5==null?'Нет данных':'Ядро '+pc(m.core)+', комментариев '+(h5==null?'–':'в '+nf(h5)+' раза больше'),m.core==null||h5==null?'Ждем данных':vd(m.core>=.2&&h5>=2?1:0,1)],
  ['H6. Голос удерживает лучше видео без голоса','Комментариев в 1,5 раза больше остальных постов; досмотр сравни в карточках',x(h6),vd(h6,1.5)]];
@@ -446,7 +492,7 @@ function metrics(ps){const M=$('met');if(M.contains(document.activeElement)&&doc
  <section class="sec"><h2>Подписчики</h2><div class="lg"><span class="dot tg" style="--c:var(--tg)">Telegram, всего</span><span class="dot ig">Instagram, новые</span><span>○ цель на ${CP[UI.cp][1]}</span></div><svg id="ch" role="img" aria-label="Рост подписчиков по замерам, цифры в таблице ниже"></svg><div id="tip">Наведи или нажми на график, чтобы увидеть замер.</div>
  <button data-v="tuesday" style="background:var(--soft);margin-top:10px">Вписать цифры за вторник</button></section>
  <section class="sec"><h2>План по неделям</h2><p>Telegram и Instagram, без подготовки и продвижения.</p>${wh?`<table class="tb stack"><thead><tr><th>Неделя<th>План<th>Вышло<th>Выполнение<th>Темп<th>Просмотры<th>ER<th>Прирост TG<th>Прирост IG</tr></thead><tbody>${wh}</tbody></table>`:'<p class="empty">Постов пока нет.</p>'}</section>
- <div class="two"> <section class="sec"><h2>Какие рубрики вовлекают</h2><p>ER: все реакции ÷ просмотры. Рядом число вышедших постов.</p>${rs.map(r=>`<div class="hb"><span>${esc(r.r)}<br><small style="color:var(--mut)">вышло ${r.d} из ${r.n}${r.v!=null?', в среднем '+nf(r.v)+' просм.':''}</small></span><div class="tr"><i style="width:${(r.e||0)/re*100}%"></i></div><span class="r">${pc(r.e)}</span></div>`).join('')}</section><section class="sec"><h2>Продвижение</h2><p>Сколько подписчиков приносит каждое действие.</p>${pr?`<table class="tb stack"><thead><tr><th>Канал<th>План<th>Сделано<th>Подписчики<th>На действие</tr></thead><tbody>${pr}</tbody></table>`:'<p class="empty">Действий пока нет.</p>'}</section></div>
+ <div class="two"> <section class="sec"><h2>Какие рубрики вовлекают</h2><p>ER: все реакции ÷ просмотры. Рядом число вышедших постов.</p>${rs.map(r=>`<div class="hb"><span>${esc(r.r)}<br><small style="color:var(--mut)">вышло ${r.d} из ${r.n}${r.v!=null?', в среднем '+nf(r.v)+' просм.':''}</small></span><div class="tr"><i style="width:${(r.e||0)/re*100}%"></i></div><span class="r">${pc(r.e)}</span></div>`).join('')}</section><section class="sec"><h2>Продвижение</h2><p>Подписки из чатов и пиара в день действия и на следующий день.</p>${pr?`<table class="tb stack"><thead><tr><th>Канал<th>План<th>Сделано<th>Подписки<th>На действие</tr></thead><tbody>${pr}</tbody></table>`:'<p class="empty">Действий пока нет.</p>'}</section></div>
  <section class="sec"><h2>По площадкам</h2><table class="tb stack"><thead><tr><th>Площадка<th>План<th>Вышло<th>Просмотры<th>Реакции<th>Комментарии<th>Репосты<th>ER<th>На пост<th>Подписки</tr></thead><tbody>${pls}</tbody></table></section>
  <section class="sec"><h2>Лучшие посты</h2>${best.length?best.map(p=>`<div class="row ${cls(p)}" style="grid-template-columns:minmax(0,1fr) auto"><button class="open" data-o="${esc(p.id)}">${esc(nm(p))}<small class="dot">${esc(p.platform)}, ${hd(p.date)}</small></button><b>${pc(er(p))}</b></div>`).join(''):'<p class="empty">Появятся, когда ты отметишь пост опубликованным и впишешь просмотры и реакции.</p>'}</section>
  <section class="sec"><h2>Гипотезы пилота</h2><p>Считаются по внесенным цифрам. На нескольких постах вывод предварительный.</p><table class="tb l stack"><thead><tr><th>Гипотеза<th>Когда подтвердится<th>Сейчас<th>Вывод</tr></thead><tbody>${hy.map(r=>`<tr>${td('Гипотеза','<b style="font-weight:600">'+r[0]+'</b>')+td('Критерий',r[1])+td('Сейчас',r[2])+td('Вывод',r[3])}</tr>`).join('')}</tbody></table></section>`);
@@ -486,7 +532,7 @@ function toggle(id){const p=get('posts',id);if(!p)return;const d=done(p);if(put(
 /* вывод */
 function render(){const ps=posts(),V=UI.v;for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.dataset.v===V);
  for(const b of $('mode').children)b.setAttribute('aria-pressed',b.dataset.m===UI.m);
- $('now').hidden=V!=='calendar';$('cb').hidden=V!=='calendar';$('tsk').hidden=V!=='tasks';$('tue').hidden=V!=='tuesday';tdSoon();badge(ps);$('fb').hidden=V==='metrics'||V==='tuesday'||V==='tasks';$('fb').className='bar'+(V==='calendar'?' c':'');$('csv').hidden=!dl||V!=='table';$('cal').hidden=V!=='calendar';$('tab').hidden=V!=='table';$('met').hidden=V!=='metrics';$('sumr').hidden=V!=='calendar'||(!ready&&!ps.length);if(V!=='calendar')$('dayl').hidden=true;
+ $('now').hidden=V!=='calendar';$('cb').hidden=V!=='calendar';$('tsk').hidden=V!=='tasks';$('tue').hidden=V!=='tuesday';tdSoon();badge(ps);$('fb').hidden=V==='metrics'||V==='tuesday'||V==='tasks';$('fb').className='bar'+(V==='calendar'?' c':'');$('csv').hidden=!dl||V!=='table';$('cal').hidden=V!=='calendar';$('tab').hidden=$('tabl').hidden=V!=='table';if(V!=='table')$('tabx').hidden=true;$('met').hidden=V!=='metrics';$('sumr').hidden=V!=='calendar'||(!ready&&!ps.length);if(V!=='calendar')$('dayl').hidden=true;
  const sel=(e,a,v)=>{setH(e,opt(a,null));e.value=v};sel($('fp'),[['','Все площадки'],...uniq(ps,'platform').map(p=>p==='Все площадки'?[p,'Подготовка']:p)],UI.fp);sel($('fr'),[['','Все рубрики'],...uniq(ps,'rubric',RU)],UI.fr);sel($('fs'),[['','Любой статус'],...ST,['late','Дата прошла']],UI.fs);
  $('fx').hidden=!(UI.q||UI.fp||UI.fr||UI.fs);$('fx').textContent=`Показано ${ps.filter(match).length} из ${ps.length}. Показать все`;
  setH($('dl-r'),opt(uniq(ps,'rubric',RU)));setH($('dl-f'),opt(uniq(ps,'format')));setH($('dl-fd'),opt(uniq(ps,'fandom')));
@@ -507,9 +553,15 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,.day');if
  else if(d.sd){if(put('stats',d.sd,'delete',null))toast('Замер удален',()=>back())}
  else if(d.nd){const p=get('posts',UI.open);if(p&&put('posts',UI.open,'update',{notes:(p.notes||[]).filter(n=>n.id!==d.nd)})){t.blur();fill(true);toast('Заметка удалена',()=>{back();fill(true)})}}
  else if(d.gw){UI.cur=d.gw;UI.m='week';mem('mode','week');render();$('cb').scrollIntoView({block:'start'})}
+ else if(d.dsub){const x=today();UI.tue=add(x,(9-D(x).getDay())%7);t.blur();go('tuesday');const e=$('u-d-'+x+'-tg');e?.scrollIntoView({block:'center'});e?.focus({preventScroll:true})}
  else if(t.id==='golate'){UI.fs='late';go('table')}
  else if(t.id==='zero'){const ps=posts(),T=UI.tue,c=chk(T)||{},o={...c.posts},u={};for(const f of['unsub','fromIg','active'])if(!has(c[f]))u[f]=0;const F2=fin(ps,T).map(p=>[p.id,Object.fromEntries(pf(p).map(f=>f[0]).filter(k=>k!=='views'&&mv(p,T,k)==null).map(k=>[k,0]))]);t.blur();for(const[id,z]of F2)if(Object.keys(z).length)setP(T,id,z);if(Object.keys(u).length)setS(T,u)}
  else{const c=t.closest('.day');if(c){const s=c.dataset.d;if(innerWidth>760)create(s);else{UI.sel=s;render()}}}});
+const MN_=$('mn'),mnX=()=>{try{MN_.hidePopover()}catch{}};
+$('mb').popoverTargetElement=MN_;
+MN_.addEventListener('beforetoggle',e=>{const o=e.newState==='open';$('mb').setAttribute('aria-expanded',o);if(!o)return;const g=$('gear');$('m-undo').hidden=$('undo').hidden;$('m-csv').hidden=$('csv').hidden;$('m-gear').hidden=!g;$('mhr').hidden=$('undo').hidden&&$('csv').hidden&&!g;const h=$('mb').parentElement,c=getComputedStyle(h),b=h.getBoundingClientRect();MN_.style.top=$('mb').getBoundingClientRect().bottom+scrollY+8+'px';MN_.style.left=b.left+parseFloat(c.paddingLeft)+'px';MN_.style.width=b.width-parseFloat(c.paddingLeft)*2+'px'});
+MN_.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mnX();if(b.dataset.v)scrollTo(0,0);else $(b.id.slice(2)).click()});
+addEventListener('resize',mnX);
 $('new').onclick=()=>create(UI.v==='calendar'&&innerWidth<=760&&UI.m==='month'?UI.sel:today());
 $('undo').onclick=back;$('e-x').onclick=closeEd;E.addEventListener('cancel',e=>{e.preventDefault();closeEd()});E.addEventListener('pointerdown',e=>{if(e.target===E)closeEd()});
 $('e-del').onclick=()=>del(UI.open);$('e-dup').onclick=()=>{commitAll();const p=get('posts',UI.open);if(!p)return;const c={...p,status:'Идея',link:'',title:(p.title||'')+' (копия)'};for(const k of NUM)c[k]=null;create(null,c);toast('Это копия, поменяй площадку или дату')};
@@ -524,7 +576,7 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.n)noteS
  else if(d.g){const n=parseFloat(t.value.replace(',','.')),c=get('config','main')||{},g=Array.isArray(c.goals?.[d.g])?[...c.goals[d.g]]:[null,null];g[UI.cp]=isFinite(n)?n:null;put('config','main',get('config','main')?'update':'set',{goals:{...c.goals,[d.g]:g}})}
  else if(d.k1){if(UI.te)put('tasks',UI.te,'update',{[d.k1]:t.value})}
  else if(d.ts){t.blur();put('config','tdset',get('config','tdset')?'update':'set',{[d.ts]:d.ts==='on'?t.checked:d.ts==='lead'?+t.value:t.value||TS()[d.ts]},true)}
- else if(d.us)setS(UI.tue,{[d.us]:parse(d.us,t.value)});else if(d.up)setP(UI.tue,d.up,{[d.k]:parse(d.k,t.value)})});
+ else if(d.us)setS(UI.tue,{[d.us]:parse(d.us,t.value)});else if(d.ud)setD(d.ud,{[d.k]:parse('subs',t.value)});else if(d.up)setP(UI.tue,d.up,{[d.k]:parse(d.k,t.value)})});
 document.addEventListener('focusout',()=>setTimeout(()=>{if((tdirty&&!$('tab').contains(document.activeElement))||(mdirty&&!$('met').contains(document.activeElement))||(kdirty&&!$('tsk').contains(document.activeElement))||(udirty&&!$('tue').contains(document.activeElement)))render()},0));
 document.addEventListener('keydown',e=>{const t=e.target;if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'&&!e.shiftKey&&!t.matches('input,textarea')){e.preventDefault();back()}
  if(e.key==='Enter'&&t.dataset.r&&t.tagName==='INPUT'){const a=[...$('tab').querySelectorAll(`input[data-f="${t.dataset.f}"]`)],n=a[a.indexOf(t)+(e.shiftKey?-1:1)];n?(n.focus(),n.select?.()):t.blur()}});
@@ -541,10 +593,10 @@ async function start(s){if(s?.UI){Object.assign(UI,s.UI);for(const i of s.fresh|
  const re=UI.open;UI.open=null;const slow=setTimeout(()=>{if(!ready){failed='Нет связи с планом';changed()}},10000);
  const got=new Set;db=await(window.claude?.use?.('db')??null);
  if(!db){clearTimeout(slow);failed='План недоступен';changed();return}
- for(const c of['posts','stats','config','tasks'])db.collection(c).onSnapshot(sn=>{base[c]=new Map(sn.docs.map(d=>[d.id,d.data()]));if(!sn.metadata.fromCache)got.add(c);
-  if(!ready&&got.size===4){ready=true;failed=false;clearTimeout(slow);if(re&&get('posts',re)){open(re);if(s?.n)$('n-new').value=s.n}}changed()},e=>{clearTimeout(slow);failed='Связь с планом потеряна, обнови страницу';ready=false;changed()});
+ for(const c of['posts','stats','config','tasks','days'])db.collection(c).onSnapshot(sn=>{base[c]=new Map(sn.docs.map(d=>[d.id,d.data()]));if(!sn.metadata.fromCache)got.add(c);
+  if(!ready&&got.size===5){ready=true;failed=false;clearTimeout(slow);if(re&&get('posts',re)){open(re);if(s?.n)$('n-new').value=s.n}}changed()},e=>{clearTimeout(slow);failed='Связь с планом потеряна, обнови страницу';ready=false;changed()});
  window.claude.use('mcp').then(m=>{TD.mcp=m;changed()},()=>{TD.mcp=null;changed()});
- dl=await window.claude.use('downloads');if(dl){changed();$('csv').onclick=async()=>{const K=[['date','Дата'],['time','Время'],['platform','Площадка'],['rubric','Рубрика'],['format','Формат'],['fandom','Фэндом'],['title','Название'],['content','О чем'],['text','Текст'],['status','Статус'],['segment','Для кого'],['job','Задача аудитории'],['goal','Цель'],['cta','Призыв'],['prep','Что подготовить'],['link','Ссылка'],['views','Просмотры'],['reactions','Реакции'],['comments','Комментарии'],['reposts','Репосты'],['saves','Сохранения'],['subs','Новые подписчики'],['retention','Досмотр, %']],q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ dl=await window.claude.use('downloads');if(dl){changed();$('csv').onclick=async()=>{const K=[['date','Дата'],['time','Время'],['platform','Площадка'],['rubric','Рубрика'],['format','Формат'],['fandom','Фэндом'],['title','Название'],['content','О чем'],['text','Текст'],['status','Статус'],['segment','Для кого'],['job','Задача аудитории'],['goal','Цель'],['cta','Призыв'],['prep','Что подготовить'],['link','Ссылка'],['views','Просмотры'],['reactions','Реакции'],['comments','Комментарии'],['reposts','Репосты'],['saves','Сохранения'],['retention','Досмотр, %']],q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const r=[[...K.map(k=>k[1]),'ER, %','Заметки'].map(q).join(';'),...posts().map(p=>[...K.map(k=>p[k[0]]),er(p)==null?'':(er(p)*100).toFixed(1).replace('.',','),(p.notes||[]).map(n=>n.text).join('\n')].map(q).join(';'))].join('\r\n');
   try{await dl.save({filename:'content-plan-'+today()+'.csv',data:'\ufeff'+r})}catch(e){if(e?.code!=='declined')toast('Файл не скачался, попробуй еще раз')}}}}
 const H=window.claude?.hot;H?.ready?H.ready(start):start(H?.data);
